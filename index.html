@@ -30,6 +30,8 @@ header{position:relative;z-index:2;text-align:center;padding:34px 16px 18px}
 @keyframes pulse{50%{transform:scale(1.12) rotate(6deg)}}
 h1{margin:6px auto 8px;font-size:clamp(30px,6.4vw,58px);line-height:1.1;color:var(--gold);
 text-shadow:0 3px 0 #7a1020,0 0 24px #f4c54255;letter-spacing:.5px}
+.hat{position:relative;display:inline-block}
+.hat svg{position:absolute;width:.95em;left:-.22em;top:-.62em;transform:rotate(-14deg);filter:drop-shadow(0 3px 3px #0006);pointer-events:none}
 .sub{max-width:640px;margin:0 auto;font-size:clamp(15px,2.4vw,19px);opacity:.92;font-style:italic}
 main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:0 14px 40px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 14px}
@@ -64,7 +66,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div class="lights" id="lights" aria-hidden="true"></div>
 <header>
 <div class="star">⭐</div>
-<h1>Український Різдвяний плейліст 2027</h1>
+<h1><span class="hat">У<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M12 62 C16 30 40 8 78 14 C70 24 74 40 90 62 Z" fill="#e0192e" stroke="#7a1020" stroke-width="3" stroke-linejoin="round"/><path d="M30 30 C42 20 56 17 68 18" stroke="#ff7a86" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="6" y="56" width="90" height="18" rx="9" fill="#fff" stroke="#d8cfc0" stroke-width="2"/><circle cx="82" cy="14" r="11" fill="#fff" stroke="#d8cfc0" stroke-width="2"/></svg></span>країнський Різдвяний плейліст 2027</h1>
 <p class="sub">Колядки, щедрівки й новорічні хіти — від віковічної класики до сучасних пісень. Христос народився! З Новим роком!</p>
 </header>
 <main>
