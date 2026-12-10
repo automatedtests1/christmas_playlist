@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas QA Chapter playlist</title>
+<meta name="claude:search" content="A festive Christmas and New Year playlist page with 50 songs, mixing English classics and Ukrainian carols and songs. Each track has a button that opens it on YouTube, which needs no sign-up. It has language filters, a shuffle button and a copy-list button, and a dark snowy look that works on phones and desktops. Also known as a holiday music list or carol list.">
+<style>
+:root{--bg:#0d1b2a;--card:#14263b;--ink:#f4f7fb;--mute:#9db0c6;--red:#e63946;--gold:#f4c95d;--blue:#4cc9f0;--line:#23405f}
+@media (prefers-color-scheme:light){:root{--bg:#f3f7fb;--card:#fff;--ink:#14263b;--mute:#566b82;--line:#d5e1ee}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{text-align:center;padding:40px 16px 20px;position:relative;overflow:hidden}
+header h1{margin:0;font-size:clamp(1.8rem,6vw,3rem);letter-spacing:.5px}
+header h1 span{color:var(--gold)}
+header p{color:var(--mute);margin:8px auto 0;max-width:520px}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;color:var(--blue);opacity:.5;animation:fall linear infinite;font-style:normal}
+@keyframes fall{to{transform:translateY(340px)}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 16px 16px;max-width:900px;margin:auto}
+.bar button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:999px;font-size:.95rem;cursor:pointer;min-height:44px}
+.bar button.on{background:var(--red);border-color:var(--red);color:#fff}
+.bar a.go{border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-size:.95rem;background:var(--red);color:#fff;font-weight:600}
+.bar button.go{background:var(--gold);color:#1a1a1a;border-color:var(--gold);font-weight:600}
+</style>
+<header>
+<div class="snow" id="snow"></div>
+<h1>🎄 Christmas <span>QA Chapter</span> playlist</h1>
+<p>Christmas &amp; New Year • English + Українською • <b id="count">50</b> tracks • no sign-up needed</p>
+</header>
+<div class="bar">
+<button class="on" data-f="all">All</button>
+<button data-f="en">English 🇬🇧</button>
+<button data-f="uk">Українські 🇺🇦</button>
+<a class="go" id="all" target="_blank" rel="noopener">▶ Play all</a>
+<button class="go" id="shuffle">🎲 Pick random</button>
+<button id="copy">📋 Copy list</button>
+</div>
+<style>
+main{max-width:900px;margin:auto;padding:0 12px 40px}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}
+li{counter-increment:n;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+li::before{content:counter(n);min-width:28px;text-align:center;color:var(--mute);font-variant-numeric:tabular-nums}
+.t{flex:1;min-width:0}
+.t b{display:block;overflow-wrap:anywhere}
+.t small{color:var(--mute)}
+.tag{font-size:.7rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tag.uk{color:var(--gold);border-color:var(--gold)}
+li a{background:var(--red);color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+li a:hover,li a:focus{filter:brightness(1.15)}
+li.hit{outline:2px solid var(--gold)}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:0 16px 40px;max-width:640px;margin:auto}
+@media(max-width:480px){.tag{display:none}li a{padding:10px 12px}}
+</style>
+<main><ol id="list"></ol></main>
+<footer>Each ▶ button opens the song on YouTube and it starts playing straight away, in any browser or app, with no account needed. ▶ Play all queues every song in the current filter as one YouTube playlist. Merry Christmas and a happy New Year! 🎆</footer>
+<script>
+var S=[
+["All I Want for Christmas Is You","Mariah Carey","en","yXQViqx6GMY"],
+["Щедрик (Carol of the Bells)","М. Леонтович · хор","uk","iP1JV_pRYY0"],
+["Last Christmas","Wham!","en","E8gmARGvPlI"],
+["Нова радість стала","Оксана Білозір · колядка","uk","mUYrtQBHf6w"],
+["Rockin' Around the Christmas Tree","Brenda Lee","en","TFsZy9t-qDc"],
+["Бог предвічний народився","Капела «Думка» · колядка","uk","PtEQAEKCF3U"],
+["Jingle Bell Rock","Bobby Helms","en","ZnDmmiiFSUU"],
+["Добрий вечір тобі, пане господарю","Юрій Довганюк · колядка","uk","HzgoRfYw1HA"],
+["Do They Know It's Christmas?","Band Aid","en","bjQzJAKxTrE"],
+["Ой, хто, хто Миколая любить","Тіна Кароль","uk","zW8X0Xk1wis"],
+["Merry Xmas Everybody","Slade","en","PTslBTBl1X8"],
+["Христос народився","Кана · колядка","uk","Acb-IkakF5o"],
+["Driving Home for Christmas","Chris Rea","en","uSjq7x67kzM"],
+["По всьому світу стала новина","Іван Козловський · колядка","uk","jCSUwmWex7k"],
+["Let It Snow! Let It Snow! Let It Snow!","Frank Sinatra","en","sE3uRRFVsmc"],
+["Тиха ніч","Руслана · Silent Night українською","uk","J8Pw0Wc8rSM"],
+["White Christmas","Bing Crosby","en","v5ryZdpEHqM"],
+["Ніч яка місячна","Дмитро Гнатюк","uk","po78Z3i1lq0"],
+["It's Beginning to Look a Lot Like Christmas","Michael Bublé","en","0bhsXykXxfg"],
+["Небо і земля","Піккардійська Терція · колядка","uk","Tp3S3ykum0M"],
+["Merry Christmas Everyone","Shakin' Stevens","en","ZeyHl1tQeaQ"],
+["Ой радуйся, земле","українська колядка","uk","HxZoUFYleyk"],
+["Happy Xmas (War Is Over)","John Lennon & Yoko Ono","en","BA8-XtdxB2E"],
+["Зірка","ROXOLANA & PARFENIUK","uk","Tt0N4vbCoag"],
+["Fairytale of New York","The Pogues & Kirsty MacColl","en","j9jbdgZidu8"],
+["Santa Tell Me","Ariana Grande","en","nlR0MkrRklg"],
+["It's the Most Wonderful Time of the Year","Andy Williams","en","cbZTfrhcamA"],
+["Mary's Boy Child","Boney M.","en","cmm1gt_2SkQ"],
+["Step Into Christmas","Elton John","en","uoMHmsL2t3A"],
+["Carol of the Bells","Pentatonix","en","WSUFzC6_fp8"],
+["Новий рік","Тарас Петриненко","uk","HBTib1gcpoo"],
+["Старий рік минає","Ігор Богдан і Гурт Олега Кульчицького","uk","0adKIoH470A"],
+["Новорічна-2","MELOVIN","uk","0ExgbVyES9w"],
+["Зима («Потяг у 31 грудня»)","Klavdia Petrivna","uk","QEX8PmFbLsk"],
+["Вогники","Тіна Кароль","uk","8-_U937qx2w"],
+["Маланка","Jerry Heil","uk","yPoWH5_YYuE"],
+["Ой, чи є, чи нема","ROXOLANA, MONATIK, Dantes, KAZKA та ін.","uk","8hRHSu0fkAg"],
+["Щедрий вечір, добрий вечір","щедрівка · ансамбль «Криниця»","uk","Wxmf3M2_lco"],
+["Новий рік","Дядя Жора","uk","hz9gaKWnxuA"],
+["I Wish It Could Be Christmas Everyday","Wizzard","en","IJPc7esgvsA"],
+["The Christmas Song (Merry Christmas to You)","Nat King Cole","en","wKhRnZZ0cJI"],
+["Wonderful Christmastime","Paul McCartney","en","94Ye-3C1FC8"],
+["Christmas Lights","Coldplay","en","z1rYmzQ8C9Q"],
+["Mistletoe","Justin Bieber","en","LUjn3RpkcKY"],
+["Underneath the Tree","Kelly Clarkson","en","EM2Fnp_qnE8"],
+["Merry Christmas","Ed Sheeran & Elton John","en","Q_yuO8UNGmY"],
+["Feliz Navidad","José Feliciano","en","HGbbC6-9o0E"],
+["Christmas (Baby Please Come Home)","Darlene Love","en","HseSJqCjlR8"],
+["Happy New Year","ABBA","en","YGWPjAzm7is"],
+["Peace on Earth / Little Drummer Boy","Bing Crosby & David Bowie","en","lCpXMy5GalI"]
+];
+var L=document.getElementById('list'),cur='all';
+function url(s){return 'https://www.youtube.com/watch?v='+s[3]}
+function ids(){return S.filter(function(s){return cur==='all'||s[2]===cur}).map(function(s){return s[3]}).slice(0,50)}
+function updAll(){document.getElementById('all').href='https://www.youtube.com/watch_videos?video_ids='+ids().join(',')}
+function render(){
+ L.innerHTML='';var n=0;
+ S.forEach(function(s,i){
+  if(cur!=='all'&&s[2]!==cur)return;n++;
+  var li=document.createElement('li');li.id='t'+i;
+  li.innerHTML='<div class="t"><b></b><small></small></div><span class="tag '+s[2]+'">'+(s[2]==='uk'?'UA':'EN')+'</span><a target="_blank" rel="noopener" aria-label="Play">▶ Play</a>';
+  li.querySelector('b').textContent=s[0];li.querySelector('small').textContent=s[1];
+  li.querySelector('a').href=url(s);
+  L.appendChild(li);
+ });
+ document.getElementById('count').textContent=n;updAll();
+}
+document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('[data-f]').forEach(function(x){x.classList.remove('on')});
+ b.classList.add('on');cur=b.dataset.f;render();}});
+document.getElementById('shuffle').onclick=function(){
+ var items=[].slice.call(L.children);if(!items.length)return;
+ var li=items[Math.floor(Math.random()*items.length)];
+ items.forEach(function(x){x.classList.remove('hit')});li.classList.add('hit');
+ li.scrollIntoView({behavior:'smooth',block:'center'});
+};
+document.getElementById('copy').onclick=function(){
+ var t='Christmas QA Chapter playlist\n'+S.map(function(s,i){return (i+1)+'. '+s[0]+' — '+s[1]}).join('\n');
+ var b=this;
+ try{navigator.clipboard.writeText(t).then(function(){b.textContent='✅ Copied'},function(){b.textContent='Copy blocked'})}catch(e){b.textContent='Copy blocked'}
+};
+var sn=document.getElementById('snow');
+for(var i=0;i<24;i++){var f=document.createElement('i');f.textContent='❄';f.style.left=(Math.random()*100)+'%';f.style.fontSize=(10+Math.random()*14)+'px';f.style.animationDuration=(6+Math.random()*8)+'s';f.style.animationDelay=(-Math.random()*10)+'s';sn.appendChild(f)}
+render();
+</script>
+</body>
+</html>
